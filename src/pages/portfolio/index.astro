@@ -1,28 +1,28 @@
 ---
-import { getCollection } from "astro:content"
+import { getCollection, getEntry } from "astro:content"
 import BaseLayout from "../../layouts/BaseLayout.astro"
-import { isPublicEntry } from "../../lib/content"
+import { isPublicEntry, requireEntry } from "../../lib/content"
+
+const page = requireEntry(await getEntry("listPages", "portfolio"), "content/site/lists/portfolio.yml").data
 
 const entries = (await getCollection("projects"))
   .filter(isPublicEntry)
   .sort((left, right) => right.data.year - left.data.year || left.data.title.localeCompare(right.data.title, "ko"))
 ---
 
-<BaseLayout title="Portfolio" description="3D 환경 연출과 AI 제작 워크플로를 연결한 프로젝트를 소개합니다.">
+<BaseLayout title="Portfolio" description={page.description}>
   <div class="page">
     <section class="hero-shell page-hero">
       <span class="eyebrow">Portfolio</span>
-      <h1 class="page-title">장면 제작과 워크플로 설계를 연결한 프로젝트</h1>
-      <p class="page-copy">
-        환경 연출, AI 보조 제작, 자동화를 하나의 흐름으로 연결한 공개 작업을 모아 보여줍니다.
-      </p>
+      <h1 class="page-title">{page.title}</h1>
+      <p class="page-copy">{page.copy}</p>
     </section>
 
     <section class="section-block">
       <div class="list-shell">
         <div class="meta-row">
-          <span class="count-chip">{entries.length} public projects</span>
-          <span>공개된 프로젝트를 연도순으로 보여줍니다.</span>
+          <span class="count-chip">{entries.length} {page.countLabel}</span>
+          <span>{page.listNote}</span>
         </div>
 
         {
@@ -41,9 +41,7 @@ const entries = (await getCollection("projects"))
               ))}
             </div>
           ) : (
-            <div class="empty-state">
-              아직 공개된 프로젝트가 없습니다. 첫 번째 케이스 스터디를 준비하고 있습니다.
-            </div>
+            <div class="empty-state">{page.empty}</div>
           )
         }
       </div>

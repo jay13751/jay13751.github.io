@@ -1,13 +1,18 @@
 ---
 import { withBase } from "../lib/site"
+
+type Props = {
+  readonly line: string
+  readonly tagline: string
+}
+
+const { line, tagline } = Astro.props
 ---
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <p class="site-footer__line">OJH / DESIGN PIPELINE</p>
-    <p class="site-footer__line">
-      3D environment art, AI workflow, automation, research, wiki, and blog archive.
-    </p>
+    <p class="site-footer__line">{line}</p>
+    <p class="site-footer__line">{tagline}</p>
     <a class="site-footer__link" href={withBase("/contact/")}>Contact</a>
   </div>
 </footer>

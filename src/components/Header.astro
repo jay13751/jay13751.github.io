@@ -3,9 +3,11 @@ import { withBase } from "../lib/site"
 
 type Props = {
   readonly currentPath: string
+  readonly brandCode: string
+  readonly brandName: string
 }
 
-const { currentPath } = Astro.props
+const { currentPath, brandCode, brandName } = Astro.props
 
 const navItems = [
   { index: "00", href: withBase("/"), label: "Home" },
@@ -21,8 +23,8 @@ const navItems = [
 <header class="site-header">
   <div class="site-header__inner">
     <a class="brand-mark" href={withBase("/")}>
-      <span class="brand-mark__code">OJH</span>
-      <span class="brand-mark__name">DESIGN PIPELINE</span>
+      <span class="brand-mark__code">{brandCode}</span>
+      <span class="brand-mark__name">{brandName}</span>
     </a>
 
     <nav class="site-nav site-nav--desktop" aria-label="주요 메뉴">

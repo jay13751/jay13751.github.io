@@ -1,21 +1,19 @@
 ---
+import { getEntry } from "astro:content"
 import Footer from "../components/Footer.astro"
 import Header from "../components/Header.astro"
+import { requireEntry } from "../lib/content"
 import "../styles/global.css"
 
 type Props = {
   readonly title?: string
-  readonly description?: string
+  readonly description: string
 }
 
-const siteName = "OJH Design Pipeline"
+const { title, description } = Astro.props
+const site = requireEntry(await getEntry("site", "site"), "content/site/site.yml").data
 
-const {
-  title = siteName,
-  description = "포트폴리오, 리서치 위키, 블로그를 위한 Astro 정적 사이트 기초 구조",
-} = Astro.props
-
-const documentTitle = title === siteName ? siteName : `${title} | ${siteName}`
+const documentTitle = title === undefined ? site.name : `${title} | ${site.name}`
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString()
 ---
 
@@ -30,11 +28,11 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toStri
   </head>
   <body>
     <div class="site-shell">
-      <Header currentPath={Astro.url.pathname} />
+      <Header currentPath={Astro.url.pathname} brandCode={site.brand.code} brandName={site.brand.name} />
       <main>
         <slot />
       </main>
-      <Footer />
+      <Footer line={site.footer.line} tagline={site.footer.tagline} />
     </div>
   </body>
 </html>

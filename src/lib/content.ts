@@ -22,3 +22,13 @@ export const formatKoreanDate = (value: Date): string =>
     month: "short",
     day: "numeric",
   }).format(value)
+
+export const requireEntry = <T>(entry: T | undefined, source: string): T => {
+  if (entry === undefined) {
+    throw new Error(`Missing content file: ${source}`)
+  }
+
+  return entry
+}
+
+export const formatIndex = (position: number): string => String(position + 1).padStart(2, "0")
